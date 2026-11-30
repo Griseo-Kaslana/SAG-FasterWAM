@@ -1,0 +1,3 @@
+-r direct-libero.in
+scikit-image==0.25.2
+wand==0.6.13

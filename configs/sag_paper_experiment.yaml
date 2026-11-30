@@ -1,0 +1,48 @@
+# Faster-WAM paper settings. Evaluation entry points use the sim_*.yaml configs.
+paper:
+  seed: 42
+  coupling_process_noise_seed: 43
+  coupling_acceptance_seed: 44
+  default_num_inference_steps: 10
+  num_inference_steps_sweep:
+  - 5
+  - 10
+  - 20
+  sigma_shift: 5.0
+  libero_plus_task_fraction: 0.15
+  libero_plus_task_seed: 42
+  libero_plus_task_count: 1506
+  robotwin_task_manifest: configs/sag_paper_robotwin_tasks.yaml
+libero:
+  fasterwam:
+    replan_steps: 10
+    residual:
+      window_size: 4
+      threshold: 0.05
+    coupling:
+      window_size: 4
+      lambda: 0.1
+      draft_mode: frozen_clean_action
+      reuse_rejected_clean_action: true
+robotwin:
+  fasterwam:
+    replan_steps: 28
+    residual:
+      window_size: 8
+      threshold: 0.1
+    coupling:
+      window_size: 4
+      lambda: 0.1
+      lambda_last_step: 0.01
+      draft_mode: frozen_clean_action
+      reuse_rejected_clean_action: true
+fasterwam_component_ablations:
+  residual_without_screening:
+    sag_residual_disable_residual_screen: true
+  residual_without_euler_correction:
+    sag_residual_disable_euler_correction: true
+  coupling_frozen_velocity_draft:
+    sag_coupling_draft_mode: frozen_velocity
+    sag_coupling_reuse_rejected_clean_action: false
+  coupling_without_reference_reuse:
+    sag_coupling_reuse_rejected_clean_action: false

@@ -1,0 +1,94 @@
+# @package _global_
+
+defaults:
+  - train
+  - override /task: libero_fasterwam_2cam224_1e-4
+  - _self_
+
+ckpt: null
+gpu_id: 0
+benchmark_name: libero-plus
+
+model:
+  load_text_encoder: true
+  skip_dit_load_from_pretrain: true
+  action_dit_pretrained_path: null
+
+EVALUATION:
+  libero_backend: plus
+  libero_plus_classification_path: ./third_party/LIBERO-plus/libero/libero/benchmark/task_classification.json
+  task_suite_name: libero_10
+  task_id: 0
+  num_trials: 1
+  output_dir: ./evaluate_results/libero-plus/${hydra:runtime.choices.task}/${now:%Y%m%d_%H%M%S}
+
+  # Runtime behavior
+  env_num: 1
+  num_steps_wait: 30
+  replan_steps: 10
+  binarize_gripper: true
+  use_action_ensembler: false
+  visualize_future_video: false
+  save_videos: false
+
+  # Action inference
+  action_horizon: null
+  action_infer_mode: ${default_action_infer_mode}
+  sag_residual_threshold: 0.05
+  sag_residual_disable_residual_screen: false
+  sag_residual_disable_euler_correction: false
+  sag_residual_window_size: 4
+  sag_coupling_lambda: 0.10
+  sag_coupling_window_size: 4
+  sag_residual_artifacts: summary
+  sag_coupling_draft_mode: frozen_clean_action
+  sag_coupling_reuse_rejected_clean_action: true
+  sag_coupling_replan_random_streams: true
+  sag_coupling_artifacts: summary
+  num_inference_steps: ${eval_num_inference_steps}
+  sigma_shift: 5.0
+  text_cfg_scale: 1.0
+  negative_prompt: ""
+  rand_device: cpu
+  tiled: false
+  compile_action_infer: false
+
+  # Disabled for success-rate evaluation.
+  latency_profile: false
+  latency_warmup_replans: 5
+  latency_measure_replans: 10
+  latency_input_seed: 0
+  latency_output_dir: null
+
+  # Optional external inputs
+  dataset_stats_path: null
+  device: cuda
+
+MULTIRUN:
+  create_only: false
+  task_file: null
+  task_sample_ratio: 0.15
+  task_sample_seed: 42
+  task_suite_names:
+    - libero_10
+    - libero_goal
+    - libero_spatial
+    - libero_object
+  num_gpus: 2
+  max_tasks_per_gpu: 1
+  server_client: false
+  clients_per_gpu: 2
+  server_base_port: 8000
+  server_startup_timeout_seconds: 900
+  max_task_retries: 2
+  max_worker_restarts: 2
+  startup_timeout_seconds: 900
+  heartbeat_interval_seconds: 30
+  heartbeat_timeout_seconds: 900
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

@@ -1,0 +1,34 @@
+# Local environments and installer state
+/.venv/
+/.venvs/
+/.runtime/
+
+# Downloaded simulator and extension sources
+/third_party/LIBERO/
+/third_party/LIBERO-plus/
+/third_party/RoboTwin/
+/third_party/pytorch3d/
+
+# Datasets and model weights
+/data/
+/checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Training and evaluation outputs
+/outputs/
+/logs/
+/runs/
+/evaluate_results/
+/latency_samples/
+/latency_benchmark/
+/wandb/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/

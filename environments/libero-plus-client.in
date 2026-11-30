@@ -1,0 +1,5 @@
+-r libero-client.in
+scikit-image==0.25.2
+wand==0.6.13
+# Used to fetch the LIBERO-Plus asset archive, not model weights.
+huggingface-hub==0.29.2

@@ -1,0 +1,16 @@
+# Final six-task randomized set used for the RoboTwin parameter and
+# component-ablation runs. This manifest is a reference list; the normal
+# evaluator still uses its full upstream task map unless
+# EVALUATION.task_name is set explicitly.
+seed: 42
+instruction_type: unseen
+task_configs:
+  - demo_randomized
+episodes_per_task_config: 100
+tasks:
+  - hanging_mug
+  - open_laptop
+  - turn_switch
+  - open_microwave
+  - pick_diverse_bottles
+  - scan_object
